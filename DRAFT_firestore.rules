@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net - Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Standard Helper Primitives
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation helper for UserPlan
+    function isValidUserPlan(data) {
+      return data.keys().hasAll(['inputs', 'calculated', 'aiResponse'])
+        && data.keys().size() >= 3;
+    }
+
+    // Validation helper for TrackingData
+    function isValidTrackingData(data) {
+      return data.keys().hasAll([
+        'targetWeight', 
+        'waterIntakeToday', 
+        'waterGoalMl', 
+        'currentStreakDays', 
+        'completedMeals', 
+        'habitsChecked', 
+        'weightHistory'
+      ]) 
+        && data.targetWeight is number
+        && data.waterIntakeToday is number
+        && data.waterIntakeToday >= 0
+        && data.waterGoalMl is number
+        && data.currentStreakDays is number
+        && data.completedMeals is list
+        && data.habitsChecked is list
+        && data.weightHistory is list;
+    }
+
+    // Collection: plans
+    match /plans/{planId} {
+      allow get: if isValidId(planId);
+      allow create: if isValidId(planId) && isValidUserPlan(incoming());
+      allow update: if isValidId(planId) && isValidUserPlan(incoming());
+      allow delete: if false; // Plans are permanent in the database
+    }
+
+    // Collection: tracking
+    match /tracking/{trackingId} {
+      allow get: if isValidId(trackingId);
+      allow create: if isValidId(trackingId) && isValidTrackingData(incoming());
+      allow update: if isValidId(trackingId) && isValidTrackingData(incoming());
+      allow delete: if false; // Tracking logs are preserved
+    }
+  }
+}

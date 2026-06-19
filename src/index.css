@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom scrollbar styling for a premium dashboard feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* HIGH-FIDELITY PRINT AND PDF EXPORT STYLES */
+.print-only {
+  display: none !important;
+}
+
+@media print {
+  /* 1. Ensure page and root container fill height dynamically and layout is light-themed for crisp printouts */
+  html, body, #root, .min-h-screen {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    position: static !important;
+  }
+
+  /* 2. Expand all standard containers to 100% width, discarding fixed padding */
+  main, .max-w-7xl, .container, .space-y-6 {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* 3. Force browser color-rendering engines to print backgrounds and text properly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Classes for explicit visibility control */
+  .print-only {
+    display: block !important;
+  }
+  .print-hidden, .print\:hidden {
+    display: none !important;
+  }
+
+  /* 4. Formatting sub-elements */
+  .grid {
+    display: grid !important;
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Prevent awkward page breakage inside cards or sections */
+  .break-inside-avoid, 
+  .page-break-inside-avoid,
+  tr,
+  li {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Page break rules */
+  .page-break-always {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  /* 8. Frame the output with standard page margins */
+  @page {
+    size: A4 portrait;
+    margin: 1.2cm;
+  }
+}
+

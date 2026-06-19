@@ -1,0 +1,6 @@
+{
+  "name": "Atlas Go",
+  "description": "Uma plataforma SaaS inteligente de nutrição e rotina de treinos personalizada para atletas e frequentadores de academia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
